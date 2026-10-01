@@ -1,0 +1,51 @@
+# Registered in Developer Hub by the "Governed REST API" template. The Component
+# is the service; the API entity carries the OpenAPI contract (openapi.yaml in
+# this repository), which Developer Hub renders on the API's Definition tab.
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: gift-card-api
+  title: "Gift Card Balance API"
+  description: "The balance and status of a gift card, for the store app and the web storefront."
+  annotations:
+    github.com/project-slug: enterprisewebservice/gift-card-api-gitops
+    backstage.io/source-location: url:https://github.com/enterprisewebservice/gift-card-api-gitops/tree/main/
+    backstage.io/kubernetes-id: gift-card-api
+    backstage.io/kubernetes-namespace: api-gift-card
+    argocd/app-name: gift-card-api
+  links:
+    - url: https://api-gift-card.apps.salamander.aimlworkbench.com/api
+      title: Endpoint on the gateway
+      icon: cloud
+    - url: https://v1-developer-hub-rhdh-test.apps.salamander.aimlworkbench.com/kuadrant/api-products
+      title: API products and key requests
+      icon: catalog
+    - url: https://github.com/enterprisewebservice/gift-card-api-gitops
+      title: GitOps repository (the audit trail of every change)
+      icon: github
+  tags:
+    - rest
+    - governed-api
+    - connectivity-link
+spec:
+  type: service
+  lifecycle: experimental
+  owner: user:default/deanpeterson
+  providesApis:
+    - gift-card-api
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: gift-card-api
+  title: "Gift Card Balance API"
+  description: "The balance and status of a gift card, for the store app and the web storefront."
+  tags:
+    - rest
+    - governed-api
+spec:
+  type: openapi
+  lifecycle: experimental
+  owner: user:default/deanpeterson
+  definition:
+    $text: ./openapi.yaml
